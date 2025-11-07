@@ -1,0 +1,22 @@
+{
+    "name": "Teste",
+    "version": "1.2",
+    "category": "Sales/BB",
+    "sequence": 16,
+    "summary": "Teste de primeira aplicação",
+    "description": "",
+    "website": "https://www.odoo.com/page/teste",
+    "depends": [
+        "base_setup",
+        "sales_team",
+        "calendar",
+        "resource",
+        "utm",
+        "web_tour",
+        "contacts",
+        "digest",
+        "phone_validation",
+    ],
+    "installable": True,
+    "application": True,
+}

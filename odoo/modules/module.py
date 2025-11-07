@@ -151,6 +151,12 @@ def initialize_sys_path() -> None:
         if os.access(path, os.R_OK) and path not in odoo.addons.__path__:
             odoo.addons.__path__.append(path)
 
+            for i, p in enumerate(list(odoo.addons.__path__)):
+                try:
+                    odoo.addons.__path__[i] = os.path.normpath(p)
+                except Exception:
+                    pass
+
     # hook odoo.upgrade on upgrade-path
     legacy_upgrade_path = os.path.join(tools.config.addons_base_dir, 'base/maintenance/migrations')
     for up in tools.config['upgrade_path'] or [legacy_upgrade_path]:

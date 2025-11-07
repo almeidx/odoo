@@ -1,0 +1,55 @@
+<odoo>
+    <data>
+        <!-- Vista de lista-->
+        <record id="view_warranty_request_list" model="ir.ui.view">
+            <field name="name">eco.warranty.request.list</field>
+            <field name="model">eco.warranty.request</field>
+            <field name="arch" type="xml">
+                <list string="Pedidos de Garantia">
+                    <field name="name"/>
+                    <field name="request_date"/>
+                    <field name="product_id"/>
+                    <field name="customer_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista de formulário-->
+        <record id="view_warranty_request_form" model="ir.ui.view">
+            <field name="name">eco.warranty.request.form</field>
+            <field name="model">eco.warranty.request</field>
+            <field name="arch" type="xml">
+                <form string="Pedido de Garantia">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="request_date"/>
+                            </group>
+                            <group>
+                                <field name="product_id"/>
+                                <field name="customer_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- AÇÃO (ir.actions.act_window): abre o modelo-->
+        <record id="action_warranty_request" model="ir.actions.act_window">
+            <field name="name">Pedidos de Garantia</field>
+            <field name="res_model">eco.warranty.request</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- MENU PRINCIPAL-->
+        <menuitem id="menu_eco_warranty_root" name="EcoHome - Garantias"/>
+
+        <!-- SUBMENU que aponta para a ação-->
+        <menuitem id="menu_warranty_request"
+            name="Pedidos de Garantia"
+            parent="menu_eco_warranty_root"
+            action="action_warranty_request"/>
+    </data>
+</odoo>
