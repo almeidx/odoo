@@ -1,14 +1,11 @@
 <odoo>
     <data>
-
-        <!-- FORMULÁRIO -->
         <record id="view_service_request_form" model="ir.ui.view">
             <field name="name">eco.service.request.form</field>
             <field name="model">eco.service.request</field>
             <field name="arch" type="xml">
                 <form string="Pedido de Assistência">
                     <header>
-                        <!-- campo de seleção simples para estado -->
                         <field name="state"/>
                     </header>
 
@@ -61,7 +58,6 @@
             </field>
         </record>
 
-        <!-- LISTA -->
         <record id="view_service_request_list" model="ir.ui.view">
             <field name="name">eco.service.request.list</field>
             <field name="model">eco.service.request</field>
@@ -78,14 +74,12 @@
             </field>
         </record>
 
-        <!-- AÇÃO -->
         <record id="action_service_request" model="ir.actions.act_window">
             <field name="name">Pedidos de Assistência</field>
             <field name="res_model">eco.service.request</field>
             <field name="view_mode">list,form</field>
         </record>
 
-        <!-- MENUS -->
         <menuitem id="menu_eco_service_request_root" name="EcoHome - Assistência"/>
         <menuitem id="menu_service_request"
                   name="Pedidos de Assistência"
@@ -94,4 +88,3 @@
 
     </data>
 </odoo>
-    
