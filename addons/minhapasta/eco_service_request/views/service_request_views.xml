@@ -1,6 +1,67 @@
 <odoo>
     <data>
-        <!-- Vista de lista-->
+
+        <!-- FORMULÁRIO -->
+        <record id="view_service_request_form" model="ir.ui.view">
+            <field name="name">eco.service.request.form</field>
+            <field name="model">eco.service.request</field>
+            <field name="arch" type="xml">
+                <form string="Pedido de Assistência">
+                    <header>
+                        <!-- campo de seleção simples para estado -->
+                        <field name="state"/>
+                    </header>
+
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="service_type"/>
+                                <field name="priority"/>
+                                <field name="request_date"/>
+                            </group>
+                            <group>
+                                <field name="customer_id"/>
+                                <field name="technician_id"/>
+                                <field name="scheduled_date"/>
+                                <field name="completion_date"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Descrição do Pedido">
+                                <field name="description" placeholder="Descreve o problema, instalação ou necessidade do cliente..."/>
+                            </page>
+
+                            <page string="Local e Contactos">
+                                <group>
+                                    <field name="address"/>
+                                    <field name="contact_phone"/>
+                                </group>
+                            </page>
+
+                            <page string="Custos e Notas">
+                                <group>
+                                    <field name="service_cost"/>
+                                    <field name="parts_cost"/>
+                                    <field name="total_cost"/>
+                                </group>
+                                <field name="resolution_notes" placeholder="Notas sobre o serviço realizado..."/>
+                                <field name="internal_notes"/>
+                            </page>
+
+                            <page string="Anexos">
+                                <field name="attachment_ids" widget="many2many_binary"/>
+                            </page>
+                        </notebook>
+
+                        <field name="active" invisible="1"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- LISTA -->
         <record id="view_service_request_list" model="ir.ui.view">
             <field name="name">eco.service.request.list</field>
             <field name="model">eco.service.request</field>
@@ -8,52 +69,29 @@
                 <list string="Pedidos de Assistência">
                     <field name="name"/>
                     <field name="service_type"/>
+                    <field name="priority" widget="badge"/>
                     <field name="customer_id"/>
                     <field name="technician_id"/>
-                    <field name="state"/>
+                    <field name="scheduled_date"/>
+                    <field name="state" widget="badge"/>
                 </list>
             </field>
         </record>
 
-        <!-- Vista de formulário-->
-        <record id="view_service_request_form" model="ir.ui.view">
-            <field name="name">eco.service.request.form</field>
-            <field name="model">eco.service.request</field>
-            <field name="arch" type="xml">
-                <form string="Pedido de Assistência">
-                    <header>
-                        <field name="state" widget="statusbar"/>
-                    </header>
-                    <sheet>
-                        <group>
-                            <group>
-                                <field name="name"/>
-                                <field name="service_type"/>
-                            </group>
-                            <group>
-                                <field name="customer_id"/>
-                                <field name="technician_id"/>
-                            </group>
-                        </group>
-                    </sheet>
-                </form>
-            </field>
-        </record>
-
-        <!-- AÇÃO (ir.actions.act_window): abre o modelo-->
+        <!-- AÇÃO -->
         <record id="action_service_request" model="ir.actions.act_window">
             <field name="name">Pedidos de Assistência</field>
             <field name="res_model">eco.service.request</field>
             <field name="view_mode">list,form</field>
         </record>
 
-        <!-- MENU PRINCIPAL-->
+        <!-- MENUS -->
         <menuitem id="menu_eco_service_request_root" name="EcoHome - Assistência"/>
-
-        <!-- SUBMENU que aponta para a ação-->
         <menuitem id="menu_service_request"
-            name="Pedidos de Assistência"
-            parent="menu_eco_service_request_root"
-            action="action_service_request"/>
+                  name="Pedidos de Assistência"
+                  parent="menu_eco_service_request_root"
+                  action="action_service_request"/>
+
     </data>
 </odoo>
+    

@@ -1,6 +1,7 @@
 <odoo>
     <data>
-        <!-- Vista de lista-->
+
+        <!-- Vista de lista -->
         <record id="view_warranty_request_list" model="ir.ui.view">
             <field name="name">eco.warranty.request.list</field>
             <field name="model">eco.warranty.request</field>
@@ -10,11 +11,14 @@
                     <field name="request_date"/>
                     <field name="product_id"/>
                     <field name="customer_id"/>
+                    <field name="warranty_status" widget="badge"/>
+                    <field name="technician_id"/>
+                    <field name="resolution_date"/>
                 </list>
             </field>
         </record>
 
-        <!-- Vista de formulário-->
+        <!-- Vista de formulário -->
         <record id="view_warranty_request_form" model="ir.ui.view">
             <field name="name">eco.warranty.request.form</field>
             <field name="model">eco.warranty.request</field>
@@ -25,31 +29,55 @@
                             <group>
                                 <field name="name"/>
                                 <field name="request_date"/>
+                                <field name="purchase_date"/>
                             </group>
                             <group>
-                                <field name="product_id"/>
                                 <field name="customer_id"/>
+                                <field name="product_id"/>
+                                <field name="serial_no"/>
                             </group>
                         </group>
+
+                        <notebook>
+                            <page string="Descrição do Pedido">
+                                <field name="issue_description" placeholder="Descreve o problema apresentado..."/>
+                            </page>
+                            <page string="Resolução">
+                                <group>
+                                    <field name="technician_id"/>
+                                    <field name="warranty_status"/>
+                                    <field name="warranty_type"/>
+                                    <field name="repair_location"/>
+                                    <field name="resolution_date"/>
+                                </group>
+                                <field name="resolution_notes" placeholder="Notas sobre a resolução..."/>
+                            </page>
+                            <page string="Anexos">
+                                <field name="attachment_ids" widget="many2many_binary"/>
+                            </page>
+                        </notebook>
+
+                        <field name="active" invisible="1"/>
                     </sheet>
                 </form>
             </field>
         </record>
 
-        <!-- AÇÃO (ir.actions.act_window): abre o modelo-->
+        <!-- Ação: abre o modelo -->
         <record id="action_warranty_request" model="ir.actions.act_window">
             <field name="name">Pedidos de Garantia</field>
             <field name="res_model">eco.warranty.request</field>
             <field name="view_mode">list,form</field>
         </record>
 
-        <!-- MENU PRINCIPAL-->
+        <!-- Menu principal -->
         <menuitem id="menu_eco_warranty_root" name="EcoHome - Garantias"/>
 
-        <!-- SUBMENU que aponta para a ação-->
+        <!-- Submenu que aponta para a ação -->
         <menuitem id="menu_warranty_request"
-            name="Pedidos de Garantia"
-            parent="menu_eco_warranty_root"
-            action="action_warranty_request"/>
+                  name="Pedidos de Garantia"
+                  parent="menu_eco_warranty_root"
+                  action="action_warranty_request"/>
+
     </data>
 </odoo>
