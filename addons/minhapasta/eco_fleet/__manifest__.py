@@ -11,6 +11,9 @@
         "fleet",
         "hr",
     ],
+    "data": [
+        "views/fleet_vehicle_views.xml",
+    ],
     "installable": True,
     "application": False,
 }
